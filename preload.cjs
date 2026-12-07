@@ -19,7 +19,6 @@ contextBridge.exposeInMainWorld('abu', Object.freeze({
   clearNotifications: () => ipcRenderer.invoke('notifications:clear'),
   testMail: () => ipcRenderer.invoke('mail:test'),
   openWeb: () => ipcRenderer.invoke('web:open'),
-  setupPhoneAccess: () => ipcRenderer.invoke('web:phone'),
   openExternal: url => ipcRenderer.invoke('external:open', url),
   runIntegrityScan: () => ipcRenderer.invoke('integrity:scan'),
   getMonitor: () => ipcRenderer.invoke('monitor:get'),
