@@ -1,0 +1,48 @@
+{
+  "name": "abu-alhana",
+  "version": "0.3.0",
+  "private": true,
+  "description": "تطبيق أبو الهنا العام لنظام Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.3"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.0.12"
+  },
+  "overrides": {
+    "minimatch": "11.0.10",
+    "tar": "8.1.0"
+  },
+  "build": {
+    "appId": "com.abualhana.desktop",
+    "productName": "أبو الهنا",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "core.cjs",
+      "renderer/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "artifactName": "أبو الهنا-${version}-portable.${ext}",
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@37.10.3": true
+  }
+}
